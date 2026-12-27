@@ -93,12 +93,6 @@ func (c *Client) EditarImagem(ctx context.Context, model string, foto []byte, mi
 	})
 }
 
-// GerarImagem cria uma imagem só a partir de um texto (sem foto). Usada pela
-// ferramenta que gera as imagens de exemplo dos estilos.
-func (c *Client) GerarImagem(ctx context.Context, model, prompt string) ([]byte, string, error) {
-	return c.executar(ctx, model, []part{{Text: prompt}})
-}
-
 func (c *Client) executar(ctx context.Context, model string, parts []part) ([]byte, string, error) {
 	var body request
 	body.Contents = make([]struct {
